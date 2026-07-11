@@ -6,24 +6,24 @@ CW = COL_W
 
 
 def fig1():
-    H = 330
+    H = 268
     cx = CW / 2.0
     c6 = [CW * (2 * i + 1) / 12.0 for i in range(6)]
     c3 = [CW * (1/6), CW * (3/6), CW * (5/6)]
     nodes = {
-        "user": (cx, 312, 100, 18, "User"),
-        "fe": (cx, 283, 150, 18, "React + TypeScript Frontend"),
-        "api": (cx, 254, 150, 18, "FastAPI REST API Layer"),
-        "txt": (c6[0], 214, 40, 26, "Text Transl."),
-        "sp": (c6[1], 214, 40, 26, "Speech Pipe."),
-        "ocr": (c6[2], 214, 40, 26, "OCR Pipe."),
-        "doc": (c6[3], 214, 40, 26, "Document Pipe."),
-        "anly": (c6[4], 214, 40, 26, "Analytics"),
-        "bench": (c6[5], 214, 32, 26, "Bench-mark"),
-        "core": (cx, 165, 210, 34, "Translation Core: Language Detection, Preprocessing, Model Router, IndicTrans2, Postprocessing"),
-        "tcache": (c3[0], 112, 80, 22, "Translation Cache"),
-        "mcache": (c3[1], 112, 80, 22, "Model Weight Cache (Disk)"),
-        "mongo": (c3[2], 112, 80, 22, "MongoDB (Status/Analytics)"),
+        "user": (cx, 253, 100, 16, "User"),
+        "fe": (cx, 228, 150, 16, "React + TypeScript Frontend"),
+        "api": (cx, 203, 150, 16, "FastAPI REST API Layer"),
+        "txt": (c6[0], 170, 40, 24, "Text Transl."),
+        "sp": (c6[1], 170, 40, 24, "Speech Pipe."),
+        "ocr": (c6[2], 170, 40, 24, "OCR Pipe."),
+        "doc": (c6[3], 170, 40, 24, "Document Pipe."),
+        "anly": (c6[4], 170, 40, 24, "Analytics"),
+        "bench": (c6[5], 170, 32, 24, "Bench-mark"),
+        "core": (cx, 128, 210, 30, "Translation Core: Language Detection, Preprocessing, Model Router, IndicTrans2, Postprocessing"),
+        "tcache": (c3[0], 84, 80, 20, "Translation Cache"),
+        "mcache": (c3[1], 84, 80, 20, "Model Weight Cache (Disk)"),
+        "mongo": (c3[2], 84, 80, 20, "MongoDB (Status/Analytics)"),
     }
     edges = [
         ("user", "fe"), ("fe", "api"),
@@ -62,22 +62,22 @@ def fig2():
 
 
 def fig3():
-    H = 320
+    H = 278
     cx = CW / 2.0
     nodes = {
-        "req": (cx, 303, 160, 18, "FastAPI Request"),
-        "svc": (cx, 275, 160, 18, "Translation Service"),
-        "lock": (cx, 247, 160, 18, "Pipeline Lock (Acquire)"),
-        "pre": (cx, 217, 190, 22, "Preprocessing (Isolated Worker Process)"),
-        "inf": (cx, 185, 190, 26, "IndicTrans2 Inference (Main Process, Model Resident)"),
-        "post": (cx, 153, 190, 22, "Postprocessing (Isolated Worker Process)"),
-        "ok": (cx * 0.55, 119, 110, 22, "Success"),
-        "to": (cx * 1.55, 119, 110, 22, "Timeout / Failure"),
-        "ret": (cx * 0.55, 87, 130, 18, "Return Output"),
-        "term": (cx * 1.55, 87, 130, 18, "Terminate Worker"),
-        "join": (cx * 1.55, 59, 130, 18, "Join + Cleanup"),
-        "err": (cx * 1.55, 29, 150, 22, "Controlled Translation Error"),
-        "unlock": (cx, 5, 170, 18, "Pipeline Lock (Release)"),
+        "req": (cx, 264, 160, 16, "FastAPI Request"),
+        "svc": (cx, 240, 160, 16, "Translation Service"),
+        "lock": (cx, 216, 160, 16, "Pipeline Lock (Acquire)"),
+        "pre": (cx, 190, 190, 20, "Preprocessing (Isolated Worker Process)"),
+        "inf": (cx, 162, 190, 24, "IndicTrans2 Inference (Main Process, Model Resident)"),
+        "post": (cx, 134, 190, 20, "Postprocessing (Isolated Worker Process)"),
+        "ok": (cx * 0.55, 104, 110, 20, "Success"),
+        "to": (cx * 1.55, 104, 110, 20, "Timeout / Failure"),
+        "ret": (cx * 0.55, 76, 130, 16, "Return Output"),
+        "term": (cx * 1.55, 76, 130, 16, "Terminate Worker"),
+        "join": (cx * 1.55, 52, 130, 16, "Join + Cleanup"),
+        "err": (cx * 1.55, 26, 150, 20, "Controlled Translation Error"),
+        "unlock": (cx, 8, 170, 16, "Pipeline Lock (Release)"),
     }
     edges = [
         ("req", "svc"), ("svc", "lock"), ("lock", "pre"), ("pre", "inf"), ("inf", "post"),
