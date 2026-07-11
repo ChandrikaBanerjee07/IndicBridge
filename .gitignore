@@ -1,0 +1,33 @@
+# Backend (Python)
+backend/.venv/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/.pytest_cache/
+backend/.env
+backend/models/
+
+# Frontend (Node)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/**/*.tsbuildinfo
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IEEE paper build temporary inspection files
+docs/paper_build/check_*.png
+docs/paper_build/full_p*.png
+docs/paper_build/figtest_*.png
+docs/paper_build/smoke_page*.png
+docs/paper_build/figs_test.pdf
+docs/paper_build/smoke.pdf
+docs/paper_build/font_test.pdf
+docs/paper_build/font_test.png
+docs/paper_build/checkTable*.png
+docs/paper_build/v2_p*.png

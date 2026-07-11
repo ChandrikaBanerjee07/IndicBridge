@@ -1,0 +1,41 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    # Loads HF_TOKEN, GOOGLE_TRANSLATE_API_KEY, and every other setting from
+    # your local backend/.env (copy backend/.env.example first). The
+    # environment block below overrides the container-network-specific values.
+    env_file:
+      - ./backend/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB_NAME: indicbridge
+      CORS_ORIGINS: http://localhost:5173
+    volumes:
+      # Persists downloaded IndicTrans2/Whisper/EasyOCR/MMS-TTS models across
+      # container restarts so they aren't re-downloaded from Hugging Face every time.
+      - backend_models:/app/models
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8000/api/v1
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  backend_models:

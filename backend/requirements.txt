@@ -1,0 +1,42 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+motor==3.6.0
+python-dotenv==1.0.1
+# Used directly by app/benchmark/compare.py to call the Google Translate API
+# (previously only present transitively via transformers/huggingface_hub)
+requests==2.34.2
+
+# Translation engine (Phase 2). torch is CPU-only; install from
+# https://download.pytorch.org/whl/cpu for a smaller download, or omit the
+# --index-url to get CUDA support instead. transformers is pinned to 4.46.3:
+# newer 5.x removes symbols IndicTransToolkit imports, and newer 4.5x releases
+# changed generate() to pass an empty Cache object (instead of None) as
+# past_key_values on the first decode step, which IndicTrans2's custom
+# modeling code indexes unconditionally and crashes on.
+torch==2.13.0
+torchvision==0.28.0
+transformers==4.46.3
+sentencepiece==0.2.1
+IndicTransToolkit==1.1.1
+py3langid==0.3.0
+python-multipart==0.0.32
+psutil==7.2.2
+
+# Phase 4 — Module 1: Speech translation (Whisper STT + Meta MMS-TTS).
+# Coqui TTS was specified but requires Python <3.12 with zero Windows wheels
+# (Linux-only + a fragile sdist) — cannot install here. MMS-TTS loads through
+# the transformers install above instead (see app/speech/config.py).
+openai-whisper==20250625
+
+# Phase 4 — Module 3: Image translation (OCR).
+easyocr==1.7.2
+
+# Phase 4 — Module 2: Document translation.
+pypdf==6.14.2
+python-docx==1.2.0
+reportlab==5.0.0
+
+pytest==8.3.4
+httpx==0.28.1

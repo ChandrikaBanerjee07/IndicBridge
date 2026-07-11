@@ -1,0 +1,6 @@
+// Centralized access to build-time environment variables.
+// Never read import.meta.env directly outside this file.
+
+export const env = {
+  apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1',
+} as const
