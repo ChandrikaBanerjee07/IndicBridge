@@ -146,6 +146,38 @@ npm run dev
 
 Visit `http://localhost:5173`.
 
+## Public deployment (Vercel + Hugging Face Space)
+
+IndicBridge deploys as two independent pieces: the React frontend on Vercel,
+and the FastAPI backend as a Hugging Face Docker Space. Full step-by-step
+instructions, including exactly which Secrets/Variables the Space needs, live
+in [`deploy/huggingface/DEPLOY.md`](deploy/huggingface/DEPLOY.md). Summary:
+
+**Backend → Hugging Face Docker Space**
+- `backend/Dockerfile` already binds `0.0.0.0:8000`, installs `ffmpeg` and
+  `fonts-noto-core`, and runs as a non-root user — it is deploy-ready as is.
+- A Space is its own git repository, so `deploy/huggingface/push-to-space.sh`
+  stages just what the Space needs (`app/`, `requirements.txt`, `Dockerfile`,
+  `.dockerignore`, plus a Space-specific `README.md` with the required
+  `sdk: docker` / `app_port` metadata) into a temporary directory and pushes
+  it — nothing is duplicated inside this repository.
+- `HF_TOKEN` must be added as a Space **Secret** (Settings → Repository
+  secrets), never committed or baked into the image.
+
+**Frontend → Vercel**
+- **Root Directory:** `frontend`
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Environment Variables:** `VITE_API_BASE_URL` = your deployed Space URL
+  with the API prefix, e.g. `https://<user>-indicbridge-backend.hf.space/api/v1`
+- `frontend/vercel.json` rewrites all paths to `index.html` so direct
+  navigation/refresh on routes like `/translate` or `/history` doesn't 404.
+
+**CORS:** after Vercel gives you its production URL, set the Space's
+`CORS_ORIGINS` variable to that exact URL (see `deploy/huggingface/DEPLOY.md`
+Step 6). Local development continues to allow `http://localhost:5173` and
+`http://localhost:5174` by default.
+
 ## Environment variables
 
 **Backend** (`backend/.env`, see `backend/.env.example`):

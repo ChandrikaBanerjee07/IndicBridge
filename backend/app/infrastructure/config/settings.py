@@ -20,7 +20,12 @@ class Settings(BaseSettings):
     app_name: str = "IndicBridge"
     app_env: str = "development"
     api_v1_prefix: str = "/api/v1"
-    cors_origins: str = "http://localhost:5173"
+    # Comma-separated list (see cors_origins_list below). Vite auto-increments
+    # to 5174 when 5173 is already bound (e.g. a second dev server instance),
+    # so both are allowed locally by default. In production, set CORS_ORIGINS
+    # to the deployed Vercel URL(s) via an environment variable — never
+    # hardcode a production origin here.
+    cors_origins: str = "http://localhost:5173,http://localhost:5174"
     mongodb_uri: str = "mongodb://localhost:27017"
     mongodb_db_name: str = "indicbridge"
     log_level: str = "INFO"
