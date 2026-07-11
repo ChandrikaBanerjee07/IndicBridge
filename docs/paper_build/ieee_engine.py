@@ -21,10 +21,21 @@ from reportlab.graphics.charts.legends import Legend
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
+# Registers the real Times New Roman TrueType family (as opposed to
+# reportlab's built-in base-14 "Times-Roman", which is restricted to
+# WinAnsi/Latin-1 and silently draws any other glyph as a solid box) so
+# Latin-Extended diacritics in author names (e.g. "Ł", "ć") render
+# correctly. Falls back to the base-14 fonts if the TTFs are unavailable.
+try:
+    pdfmetrics.registerFont(TTFont("Times-Roman", r"C:\Windows\Fonts\times.ttf"))
+    pdfmetrics.registerFont(TTFont("Times-Bold", r"C:\Windows\Fonts\timesbd.ttf"))
+    pdfmetrics.registerFont(TTFont("Times-Italic", r"C:\Windows\Fonts\timesi.ttf"))
+    pdfmetrics.registerFont(TTFont("Times-BoldItalic", r"C:\Windows\Fonts\timesbi.ttf"))
+except Exception:
+    pass
+
 # Registers a pan-Indic Unicode font (Microsoft's Nirmala UI, shipped with
-# Windows) so Devanagari/Tamil/Telugu/Bengali/etc. glyphs actually render —
-# reportlab's built-in Times-Roman only covers WinAnsi/Latin-1 and silently
-# draws unsupported glyphs as solid boxes otherwise.
+# Windows) so Devanagari/Tamil/Telugu/Bengali/etc. glyphs actually render.
 INDIC_FONT = "Times-Roman"
 try:
     pdfmetrics.registerFont(TTFont("Nirmala", r"C:\Windows\Fonts\Nirmala.ttc", subfontIndex=0))
@@ -67,19 +78,19 @@ styles["abstract_head"] = ParagraphStyle(
     spaceAfter=4, spaceBefore=4, firstLineIndent=0,
 )
 styles["body"] = ParagraphStyle(
-    "body", fontName=FONT, fontSize=9.0, leading=10.6, alignment=TA_JUSTIFY,
-    firstLineIndent=10, spaceAfter=3.2,
+    "body", fontName=FONT, fontSize=9.0, leading=10.3, alignment=TA_JUSTIFY,
+    firstLineIndent=10, spaceAfter=2.2,
 )
 styles["body_noindent"] = ParagraphStyle(
     "body_noindent", parent=styles["body"], firstLineIndent=0,
 )
 styles["h1"] = ParagraphStyle(
-    "h1", fontName=FONT_B, fontSize=10.5, leading=13, alignment=TA_CENTER,
-    spaceBefore=7, spaceAfter=4,
+    "h1", fontName=FONT_B, fontSize=10.5, leading=12.5, alignment=TA_CENTER,
+    spaceBefore=5, spaceAfter=3,
 )
 styles["h2"] = ParagraphStyle(
-    "h2", fontName=FONT_I, fontSize=9.2, leading=11.2, alignment=TA_LEFT,
-    spaceBefore=5, spaceAfter=2.5,
+    "h2", fontName=FONT_I, fontSize=9.2, leading=11, alignment=TA_LEFT,
+    spaceBefore=4, spaceAfter=1.5,
 )
 styles["caption"] = ParagraphStyle(
     "caption", fontName=FONT, fontSize=8.0, leading=9.5, alignment=TA_JUSTIFY,
